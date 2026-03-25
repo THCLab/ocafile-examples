@@ -102,30 +102,7 @@ ADD OVERLAY format
 # CONFORMANCE (M=mandatory, O=optional)
 # ----------------------------
 ADD OVERLAY conformance
-  attribute_conformances
-    passport_number="M"
-    passport_issuing_country="M"
-    passport_date_of_issue="M"
-    passport_date_of_expiry="M"
-    person_full_name="M"
-    person_date_of_birth="M"
-    person_nationality="M"
-    person_sex="M"
-    person_photo_image="O"
-    contact_email="O"
-    contact_phone="O"
-    contact_website="O"
-    researcher_orcid="O"
-    researcher_institution="O"
-    researcher_department="O"
-    researcher_position_title="O"
-    research_primary_field="O"
-    research_secondary_fields="O"
-    research_keywords="O"
-    research_interests="O"
-    qualifications="O"
-    publications="O"
-    certificates="O"
+  attribute_conformances=[ "passport_number", "passport_issuing_country", "passport_date_of_issue", "passport_date_of_expiry", "person_full_name", "person_date_of_birth", "person_nationality", "person_sex", "person_photo_image", "contact_email", "contact_phone", "contact_website", "researcher_orcid", "researcher_institution", "researcher_department", "researcher_position_title", "research_primary_field", "research_secondary_fields", "research_keywords", "research_interests", "qualifications", "publications", "certificates"]
 
 # ----------------------------
 # CARDINALITY (arrays and common singular rules)

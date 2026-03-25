@@ -44,13 +44,7 @@ ADD Overlay cardinality
     documentType="1-2"
 
 ADD Overlay conformance
-  attribute_conformances
-    documentType="M"
-    fullName="M"
-    height="optional"
-    issuingState="O"
-    photoImage="M"
-    sex="M"
+  attribute_conformances=["documentType","fullName", "height", "issuingState", "photoImage", "sex"]
 
 ADD Overlay entry_code
   attribute_entry_codes

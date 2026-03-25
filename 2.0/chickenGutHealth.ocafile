@@ -19,13 +19,7 @@ ADD Overlay meta
 
 # Add Conformance Overlay
 ADD overlay Conformance
-  attribute_conformances
-    Age="M"
-    BreastWt="M"
-    Farm="M"
-    Glucose="M"
-    Lipase="M"
-    LiveWt="M"
+  attribute_conformances=[ "Age", "BreastWt", "Farm", "Glucose", "Lipase", "LiveWt"]
 
 # Add label overlay
 ADD Overlay Label

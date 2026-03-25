@@ -38,15 +38,7 @@ ADD Overlay CHARACTER_ENCODING
     id="utf-8"
 
 ADD Overlay CONFORMANCE
-  attribute_conformances
-    number="M"
-    first_name="M"
-    last_name="M"
-    birth_date="M"
-    issue_date="M"
-    expiry_date="M"
-    issuer="M"
-    id="O"
+  attribute_conformances=[ "number", "first_name", "last_name", "birth_date", "issue_date", "expiry_date", "issuer", "id"]
 
 ADD Overlay FORMAT
   attribute_formats
