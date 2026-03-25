@@ -1,5 +1,6 @@
 --name=Invoice
 ADD ATTRIBUTE issued=DateTime customer=refn:Customer
+
 ADD OVERLAY LABEL
     language="en"
     attribute_labels
@@ -12,3 +13,7 @@ ADD OVERLAY LABEL
         issued="Data wystawienia"
         customer="Klient"
 
+ADD OVERLAY META
+  language="en"
+  description="VAT Invoice"
+  name="VAT invoice"
