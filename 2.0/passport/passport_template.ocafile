@@ -1,0 +1,65 @@
+--name=PassportTemplate
+--version=1.0.0
+
+# ============================================================
+# Presentation Template
+# Structural skeleton for the Passport bundle.
+# Defines pages, attribute grouping, ordering, and page labels.
+# Shared by both form capture and credential display contexts.
+# ============================================================
+
+FROM refn:Passport
+
+ADD OVERLAY hcf:presentation_template
+  languages=["en", "fr", "pl"]
+  pages=[
+    {
+      "n": "holder",
+      "ao": [
+        "photoImage",
+        "fullName",
+        "dateOfBirth",
+        "sex",
+        "nationality",
+        "placeOfBirth",
+        "signatureImage"
+      ]
+    },
+    {
+      "n": "document",
+      "ao": [
+        "documentType",
+        "documentNumber",
+        "issuingState",
+        "issuingStateCode",
+        "issuingAuthority",
+        "dateOfIssue",
+        "dateOfExpiry"
+      ]
+    },
+    {
+      "n": "mrz",
+      "ao": [
+        "mrzLine1",
+        "mrzLine2"
+      ]
+    }
+  ]
+  pages_order=["holder", "document", "mrz"]
+  pages_label={
+    "en": {
+      "holder": "Holder Information",
+      "document": "Document Details",
+      "mrz": "Machine Readable Zone"
+    },
+    "fr": {
+      "holder": "Informations du titulaire",
+      "document": "Détails du document",
+      "mrz": "Zone de lecture automatique"
+    },
+    "pl": {
+      "holder": "Dane posiadacza",
+      "document": "Dane dokumentu",
+      "mrz": "Strefa do odczytu maszynowego"
+    }
+  }

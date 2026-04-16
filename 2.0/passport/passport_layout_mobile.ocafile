@@ -1,0 +1,35 @@
+--name=PassportLayoutMobile
+--version=1.0.0
+
+# ============================================================
+# Presentation Layout – Mobile
+# Single-column stacked layout for credential display on
+# mobile devices. Emphasizes the photo and holder name as
+# the primary visual anchors.
+# ============================================================
+
+FROM refn:Passport
+
+ADD OVERLAY hcf:presentation_layout
+  spatial={
+    "holder": { "flow": "stack" },
+    "document": { "flow": "stack" },
+    "mrz": { "flow": "stack" }
+  }
+  style={
+    "photoImage": { "role": "secondary", "size": "xl" },
+    "fullName": { "role": "title", "emphasis": "primary", "size": "lg" },
+    "documentNumber": { "role": "identifier", "emphasis": "primary" },
+    "dateOfBirth": { "size": "md" },
+    "sex": { "size": "sm" },
+    "nationality": { "size": "md" },
+    "placeOfBirth": { "size": "sm", "emphasis": "muted" },
+    "signatureImage": { "size": "md" },
+    "issuingState": { "size": "sm", "emphasis": "muted" },
+    "issuingStateCode": { "role": "hidden" },
+    "issuingAuthority": { "size": "sm", "emphasis": "muted" },
+    "dateOfIssue": { "size": "sm" },
+    "dateOfExpiry": { "size": "sm" },
+    "mrzLine1": { "size": "sm", "emphasis": "muted" },
+    "mrzLine2": { "size": "sm", "emphasis": "muted" }
+  }

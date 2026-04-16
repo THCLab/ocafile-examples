@@ -1,0 +1,266 @@
+--name=Passport
+--version=1.0.0
+
+# ============================================================
+# Capture Base
+# Single schema defining all passport data attributes.
+# This capture base is shared by the form (data capture)
+# and the credential (presentation on mobile and web).
+# ============================================================
+
+ADD ATTRIBUTE fullName=Text \
+              dateOfBirth=DateTime \
+              sex=Text \
+              nationality=Text \
+              placeOfBirth=Text \
+              photoImage=Binary \
+              signatureImage=Binary
+
+ADD ATTRIBUTE documentNumber=Text \
+              documentType=Text \
+              issuingState=Text \
+              issuingStateCode=Text \
+              dateOfIssue=DateTime \
+              dateOfExpiry=DateTime \
+              issuingAuthority=Text
+
+ADD ATTRIBUTE mrzLine1=Text \
+              mrzLine2=Text
+
+# ============================================================
+# Meta Overlays
+# ============================================================
+
+ADD OVERLAY Meta
+  language="en"
+  name="Passport"
+  description="Machine-readable travel document conforming to ICAO Doc 9303"
+
+ADD OVERLAY Meta
+  language="fr"
+  name="Passeport"
+  description="Document de voyage lisible à la machine conforme au Doc 9303 de l'OACI"
+
+ADD OVERLAY Meta
+  language="pl"
+  name="Paszport"
+  description="Dokument podróżny do odczytu maszynowego zgodny z ICAO Doc 9303"
+
+# ============================================================
+# Character Encoding
+# ============================================================
+
+ADD OVERLAY Character_Encoding
+  attribute_character_encodings
+    fullName="utf-8"
+    dateOfBirth="utf-8"
+    sex="utf-8"
+    nationality="utf-8"
+    placeOfBirth="utf-8"
+    photoImage="base64"
+    signatureImage="base64"
+    documentNumber="utf-8"
+    documentType="utf-8"
+    issuingState="utf-8"
+    issuingStateCode="utf-8"
+    dateOfIssue="utf-8"
+    dateOfExpiry="utf-8"
+    issuingAuthority="utf-8"
+    mrzLine1="utf-8"
+    mrzLine2="utf-8"
+
+# ============================================================
+# Conformance
+# ============================================================
+
+ADD OVERLAY Conformance
+  attribute_conformances
+    fullName="M"
+    dateOfBirth="M"
+    sex="M"
+    nationality="M"
+    placeOfBirth="M"
+    photoImage="M"
+    signatureImage="O"
+    documentNumber="M"
+    documentType="M"
+    issuingState="M"
+    issuingStateCode="M"
+    dateOfIssue="M"
+    dateOfExpiry="M"
+    issuingAuthority="M"
+    mrzLine1="M"
+    mrzLine2="M"
+
+# ============================================================
+# Format
+# ============================================================
+
+ADD OVERLAY Format
+  attribute_formats
+    dateOfBirth="YYYY-MM-DD"
+    dateOfIssue="YYYY-MM-DD"
+    dateOfExpiry="YYYY-MM-DD"
+    documentNumber="[A-Z0-9]{9}"
+    issuingStateCode="[A-Z]{3}"
+    mrzLine1="[A-Z0-9<]{44}"
+    mrzLine2="[A-Z0-9<]{44}"
+
+# ============================================================
+# Entry Codes & Entries
+# ============================================================
+
+ADD OVERLAY Entry_Code
+  attribute_entry_codes
+    sex=["M", "F", "X"]
+    documentType=["P", "PA", "PB", "PC", "PD"]
+
+ADD OVERLAY Entry
+  language="en"
+  attribute_entries
+    sex
+      M="Male"
+      F="Female"
+      X="Unspecified"
+    documentType
+      P="Passport"
+      PA="Passport – Type A"
+      PB="Passport – Type B"
+      PC="Passport – Type C"
+      PD="Passport – Type D"
+
+ADD OVERLAY Entry
+  language="fr"
+  attribute_entries
+    sex
+      M="Masculin"
+      F="Féminin"
+      X="Non spécifié"
+    documentType
+      P="Passeport"
+      PA="Passeport – Type A"
+      PB="Passeport – Type B"
+      PC="Passeport – Type C"
+      PD="Passeport – Type D"
+
+ADD OVERLAY Entry
+  language="pl"
+  attribute_entries
+    sex
+      M="Mężczyzna"
+      F="Kobieta"
+      X="Nieokreślona"
+    documentType
+      P="Paszport"
+      PA="Paszport – Typ A"
+      PB="Paszport – Typ B"
+      PC="Paszport – Typ C"
+      PD="Paszport – Typ D"
+
+# ============================================================
+# Labels
+# ============================================================
+
+ADD OVERLAY Label
+  language="en"
+  attribute_labels
+    fullName="Full name"
+    dateOfBirth="Date of birth"
+    sex="Sex"
+    nationality="Nationality"
+    placeOfBirth="Place of birth"
+    photoImage="Photo"
+    signatureImage="Signature"
+    documentNumber="Document number"
+    documentType="Document type"
+    issuingState="Issuing state"
+    issuingStateCode="Issuing state code"
+    dateOfIssue="Date of issue"
+    dateOfExpiry="Date of expiry"
+    issuingAuthority="Issuing authority"
+    mrzLine1="MRZ line 1"
+    mrzLine2="MRZ line 2"
+
+ADD OVERLAY Label
+  language="fr"
+  attribute_labels
+    fullName="Nom complet"
+    dateOfBirth="Date de naissance"
+    sex="Sexe"
+    nationality="Nationalité"
+    placeOfBirth="Lieu de naissance"
+    photoImage="Photo"
+    signatureImage="Signature"
+    documentNumber="Numéro de document"
+    documentType="Type de document"
+    issuingState="État émetteur"
+    issuingStateCode="Code de l'État émetteur"
+    dateOfIssue="Date de délivrance"
+    dateOfExpiry="Date d'expiration"
+    issuingAuthority="Autorité émettrice"
+    mrzLine1="Ligne MRZ 1"
+    mrzLine2="Ligne MRZ 2"
+
+ADD OVERLAY Label
+  language="pl"
+  attribute_labels
+    fullName="Imię i nazwisko"
+    dateOfBirth="Data urodzenia"
+    sex="Płeć"
+    nationality="Obywatelstwo"
+    placeOfBirth="Miejsce urodzenia"
+    photoImage="Zdjęcie"
+    signatureImage="Podpis"
+    documentNumber="Numer dokumentu"
+    documentType="Typ dokumentu"
+    issuingState="Państwo wydające"
+    issuingStateCode="Kod państwa wydającego"
+    dateOfIssue="Data wydania"
+    dateOfExpiry="Data ważności"
+    issuingAuthority="Organ wydający"
+    mrzLine1="Linia MRZ 1"
+    mrzLine2="Linia MRZ 2"
+
+# ============================================================
+# Information
+# ============================================================
+
+ADD OVERLAY Information
+  language="en"
+  attribute_information
+    fullName="Full name of the passport holder as it appears in the document"
+    dateOfBirth="Holder's date of birth as recorded by the issuing state"
+    sex="Sex of the passport holder"
+    nationality="Nationality of the passport holder"
+    placeOfBirth="Place of birth of the passport holder"
+    photoImage="Portrait photograph of the passport holder"
+    signatureImage="Signature or usual mark of the passport holder"
+    documentNumber="Unique identification number assigned to the document"
+    documentType="Type of travel document according to ICAO classification"
+    issuingState="Full name of the state or organization issuing the passport"
+    issuingStateCode="Three-letter code of the issuing state (ISO 3166-1 alpha-3)"
+    dateOfIssue="Date when the passport was issued"
+    dateOfExpiry="Date when the passport ceases to be valid"
+    issuingAuthority="Authority or office that issued the passport"
+    mrzLine1="First line of the machine-readable zone"
+    mrzLine2="Second line of the machine-readable zone"
+
+# ============================================================
+# Sensitive
+# ============================================================
+
+ADD OVERLAY Sensitive
+  "attributes"=["dateOfBirth", "fullName", "placeOfBirth", "photoImage", "signatureImage"]
+
+# ============================================================
+# Standard
+# ============================================================
+
+ADD OVERLAY Standard
+  attribute_standards
+    dateOfBirth="ISO 8601"
+    dateOfIssue="ISO 8601"
+    dateOfExpiry="ISO 8601"
+    issuingStateCode="ISO 3166-1 alpha-3"
+    mrzLine1="ICAO Doc 9303"
+    mrzLine2="ICAO Doc 9303"

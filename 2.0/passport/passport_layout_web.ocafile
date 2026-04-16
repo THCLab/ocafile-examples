@@ -1,0 +1,35 @@
+--name=PassportLayoutWeb
+--version=1.0.0
+
+# ============================================================
+# Presentation Layout – Web
+# Multi-column layout for credential display or form capture
+# on desktop browsers. Uses a 2-column grid for holder fields
+# and a 3-column grid for document details.
+# ============================================================
+
+FROM refn:Passport
+
+ADD OVERLAY hcf:presentation_layout
+  spatial={
+    "holder": { "flow": "row", "columns": 2 },
+    "document": { "flow": "grid", "columns": 3 },
+    "mrz": { "flow": "stack" }
+  }
+  style={
+    "photoImage": { "role": "secondary", "size": "xl" },
+    "fullName": { "role": "title", "emphasis": "primary", "size": "lg" },
+    "documentNumber": { "role": "identifier", "emphasis": "primary", "size": "md" },
+    "dateOfBirth": { "size": "md" },
+    "sex": { "size": "md" },
+    "nationality": { "size": "md" },
+    "placeOfBirth": { "size": "md" },
+    "signatureImage": { "size": "lg" },
+    "issuingState": { "size": "md" },
+    "issuingStateCode": { "size": "sm", "emphasis": "muted" },
+    "issuingAuthority": { "size": "md" },
+    "dateOfIssue": { "size": "md" },
+    "dateOfExpiry": { "size": "md" },
+    "mrzLine1": { "size": "sm", "emphasis": "muted" },
+    "mrzLine2": { "size": "sm", "emphasis": "muted" }
+  }

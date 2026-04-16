@@ -1,0 +1,25 @@
+--name=PassportInteractionCapture
+--version=1.0.0
+
+# ============================================================
+# Presentation Interaction – Web Capture
+# Defines widget types for a digital form that collects
+# passport data (e.g. consular office intake form).
+# ============================================================
+
+FROM refn:Passport
+
+ADD OVERLAY hcf:presentation_interaction
+  method="web"
+  context="capture"
+  attr_properties={
+    "dateOfBirth": { "t": "date" },
+    "dateOfIssue": { "t": "date" },
+    "dateOfExpiry": { "t": "date" },
+    "sex": { "t": "radio", "o": "horizontal" },
+    "documentType": { "t": "select" },
+    "photoImage": { "t": "file" },
+    "signatureImage": { "t": "signature" },
+    "mrzLine1": { "t": "code_scanner" },
+    "mrzLine2": { "t": "code_scanner" }
+  }
